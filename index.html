@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="額面年収から手取り月収・社会保険料・税金の内訳を30秒で計算。就活生・新社会人・転職検討者向けの無料ツール。">
+<meta property="og:title" content="手取り額 ショック計算機｜額面年収から手取りを30秒で計算">
+<meta property="og:description" content="内定もらったけど実際いくら手元に残るの？に30秒で答える無料ツール">
+<meta property="og:type" content="website">
+<title>手取り額 ショック計算機｜年収から手取り月収を即計算（2024年度版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #14141a;
+  --card: #1a1a22;
+  --card-hover: #22222c;
+  --card-border: #2a2a35;
+  --teal: #14b8a6;
+  --teal-light: #2dd4bf;
+  --teal-dark: #0d9488;
+  --gold: #ffd54a;
+  --gold-dark: #c8a02d;
+  --text: #f0f0f0;
+  --text-dim: #a0a0a8;
+  --muted: #6a6a72;
+  --green: #4ade80;
+  --yellow: #facc15;
+  --orange: #fb923c;
+  --red: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: radial-gradient(ellipse at top, #0a1a18 0%, var(--bg) 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: 80px;
+}
+
+.container {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 32px 8px 24px;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+header .subtitle {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+header .badge {
+  display: inline-block;
+  background: rgba(20,184,166,0.15);
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h2 .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: white;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+label.field { display: block; margin-bottom: 14px; }
+label.field:last-child { margin-bottom: 0; }
+label.field .lbl {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 14px;
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-family: inherit;
+  font-weight: 700;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(20,184,166,0.2);
+}
+
+/* Quick year-income buttons */
+.quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.quick-btn {
+  flex: 1 1 auto;
+  min-width: 70px;
+  padding: 10px 12px;
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.quick-btn:hover { border-color: var(--teal); }
+
+.quick-btn.active {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  border-color: var(--teal);
+  color: white;
+  box-shadow: 0 2px 8px rgba(20,184,166,0.3);
+}
+
+/* Two col for year/month */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Option buttons */
+.opt-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.opt-btn {
+  flex: 1 1 calc(50% - 3px);
+  padding: 10px 12px;
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.opt-btn:hover { border-color: var(--teal); background: var(--card-hover); }
+
+.opt-btn.active {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  border-color: var(--teal);
+  color: white;
+  box-shadow: 0 2px 8px rgba(20,184,166,0.3);
+}
+
+.opt-btn.full { flex-basis: 100%; }
+
+/* Main result */
+.main-display {
+  background: linear-gradient(135deg, #0a1a18 0%, #051410 100%);
+  border: 2px solid var(--teal);
+  border-radius: 16px;
+  padding: 32px 16px;
+  text-align: center;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 32px rgba(20,184,166,0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-display::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(20,184,166,0.1) 0%, transparent 50%);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+}
+
+.main-display .label-top {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.main-display .main-num {
+  font-size: clamp(2.8rem, 14vw, 4.5rem);
+  font-weight: 900;
+  color: var(--teal-light);
+  text-shadow: 0 0 24px rgba(20,184,166,0.5);
+  letter-spacing: -0.02em;
+  font-feature-settings: "tnum";
+  line-height: 1;
+  position: relative;
+}
+
+.main-display .main-unit {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-top: 4px;
+  font-weight: 700;
+  position: relative;
+}
+
+.main-display .sub-line {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-top: 10px;
+  position: relative;
+}
+
+/* Compare card */
+.compare-card {
+  background: linear-gradient(135deg, #2a0a0a 0%, #1a0505 100%);
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  padding: 20px 16px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.compare-card .compare-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.compare-card .label-block .lbl {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.compare-card .label-block .val {
+  font-size: 1.4rem;
+  font-weight: 900;
+  font-feature-settings: "tnum";
+  line-height: 1;
+}
+
+.compare-card .label-block.gross .val { color: var(--gold); }
+.compare-card .label-block.net .val { color: var(--teal-light); }
+
+.compare-card .arrow {
+  font-size: 1.4rem;
+  color: var(--red);
+}
+
+.compare-card .delta {
+  background: rgba(239,68,68,0.2);
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--red);
+  text-shadow: 0 0 8px rgba(239,68,68,0.3);
+}
+
+.compare-card .rate-line {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-top: 10px;
+}
+
+.compare-card .rate-line strong {
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+/* Section title */
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 16px 0 12px;
+}
+
+/* Breakdown grid */
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.bd-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bd-card .icon { font-size: 1.4rem; line-height: 1; margin-bottom: 4px; display: block; }
+.bd-card .name { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 4px; }
+.bd-card .amount {
+  font-size: 1.1rem;
+  font-weight: 900;
+  font-feature-settings: "tnum";
+  line-height: 1.2;
+}
+.bd-card .pct {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.bd-card.takehome {
+  background: linear-gradient(135deg, #0a1a18 0%, #051410 100%);
+  border-color: var(--teal);
+  grid-column: 1 / -1;
+}
+.bd-card.takehome .amount { color: var(--teal-light); font-size: 1.4rem; }
+
+.bd-card.health .amount { color: var(--orange); }
+.bd-card.pension .amount { color: var(--orange); }
+.bd-card.employment .amount { color: var(--orange); }
+.bd-card.income-tax .amount { color: var(--red); }
+.bd-card.residence-tax .amount { color: var(--red); }
+
+/* Annual section */
+.annual-card {
+  background: linear-gradient(135deg, #14140a 0%, #0a0a05 100%);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.annual-card h3 {
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.annual-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px dashed rgba(255,255,255,0.08);
+}
+
+.annual-row:last-child { border-bottom: none; }
+
+.annual-row .label { color: var(--text-dim); }
+.annual-row .value {
+  font-weight: 900;
+  font-feature-settings: "tnum";
+  color: var(--red);
+}
+
+.annual-row.total {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 2px solid var(--gold);
+  font-size: 1rem;
+}
+
+.annual-row.total .label { color: var(--gold); font-weight: 700; }
+.annual-row.total .value { color: var(--gold); font-size: 1.2rem; }
+
+/* Comparison table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+.compare-table th {
+  background: var(--bg2);
+  color: var(--gold);
+  padding: 10px 6px;
+  text-align: center;
+  font-weight: 700;
+  border-bottom: 2px solid var(--teal);
+  font-size: 0.75rem;
+}
+
+.compare-table td {
+  padding: 10px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--card-border);
+  font-feature-settings: "tnum";
+}
+
+.compare-table tr:nth-child(odd) { background: rgba(255,255,255,0.02); }
+
+.compare-table tr.highlight {
+  background: linear-gradient(135deg, rgba(20,184,166,0.2), rgba(20,184,166,0.08)) !important;
+  border-left: 3px solid var(--teal);
+}
+
+.compare-table tr.highlight td {
+  color: var(--teal-light);
+  font-weight: 900;
+}
+
+/* Comment banner */
+.comment-banner {
+  background: var(--card);
+  border-left: 5px solid var(--teal);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.comment-banner.green { border-left-color: var(--green); color: var(--green); }
+.comment-banner.yellow { border-left-color: var(--yellow); color: var(--yellow); }
+.comment-banner.orange { border-left-color: var(--orange); color: var(--orange); }
+.comment-banner.red { border-left-color: var(--red); color: var(--red); text-shadow: 0 0 8px rgba(239,68,68,0.3); }
+
+/* Action list */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-item {
+  background: linear-gradient(135deg, rgba(20,184,166,0.1), rgba(20,184,166,0.02));
+  border: 1px solid var(--teal-dark);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+  animation: fadeInUp 0.6s ease backwards;
+}
+
+.action-item .action-num {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.action-item .action-content .title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.action-item .action-content .detail {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.action-item .action-content .detail strong {
+  color: var(--teal-light);
+}
+
+/* Share */
+.share-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+
+.share-btn {
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.share-btn:active { transform: scale(0.98); }
+.share-btn.copy { border-color: var(--gold); color: var(--gold); }
+.share-btn.x { background: #000; border-color: #fff; }
+
+/* Sister links */
+.sister-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.sister-link {
+  background: var(--card);
+  border: 1px dashed var(--card-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+
+.sister-link.emerald { border-color: #10b981; color: #10b981; }
+.sister-link.indigo { border-color: #6366f1; color: #6366f1; }
+
+.sister-link:hover { background: var(--card-hover); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--gold);
+  color: #1a1a1a;
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Footer */
+footer {
+  margin-top: 32px;
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+footer .quote {
+  font-size: 0.9rem;
+  color: var(--teal-light);
+  font-style: italic;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+
+footer .disclaimer {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 380px) {
+  .breakdown-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <span class="badge">2024年度版・無料</span>
+    <h1>💰 手取り額<br>ショック計算機</h1>
+    <p class="subtitle">額面年収から手取り月収を30秒で計算</p>
+  </header>
+
+  <!-- STEP 1: Income input -->
+  <div class="card">
+    <h2><span class="step-num">1</span>年収を入力</h2>
+
+    <label class="field">
+      <span class="lbl">💴 額面年収（クイック選択）</span>
+      <div class="quick-row" id="quickIncome">
+        <button type="button" class="quick-btn" data-y="200">200万</button>
+        <button type="button" class="quick-btn" data-y="250">250万</button>
+        <button type="button" class="quick-btn" data-y="300">300万</button>
+        <button type="button" class="quick-btn" data-y="350">350万</button>
+        <button type="button" class="quick-btn active" data-y="400">400万</button>
+        <button type="button" class="quick-btn" data-y="450">450万</button>
+        <button type="button" class="quick-btn" data-y="500">500万</button>
+      </div>
+    </label>
+
+    <div class="two-col">
+      <label class="field">
+        <span class="lbl">年収（万円）</span>
+        <input type="number" id="annualIncome" value="400" min="0" max="100000" step="1" inputmode="numeric">
+      </label>
+      <label class="field" style="margin-bottom: 0;">
+        <span class="lbl">月収（万円）</span>
+        <input type="number" id="monthlyIncome" value="33.3" min="0" max="10000" step="0.1" inputmode="decimal">
+      </label>
+    </div>
+  </div>
+
+  <!-- STEP 2: Optional info -->
+  <div class="card">
+    <h2><span class="step-num">2</span>オプション情報（精度UP）</h2>
+
+    <label class="field">
+      <span class="lbl">👔 雇用形態</span>
+      <div class="opt-grid" id="employmentOpts">
+        <button type="button" class="opt-btn active" data-key="seishain">正社員</button>
+        <button type="button" class="opt-btn" data-key="contract">契約・派遣</button>
+        <button type="button" class="opt-btn full" data-key="part">アルバイト・パート</button>
+      </div>
+    </label>
+
+    <label class="field">
+      <span class="lbl">👨‍👩‍👧 家族構成（扶養控除）</span>
+      <div class="opt-grid" id="familyOpts">
+        <button type="button" class="opt-btn active" data-key="single">独身・扶養なし</button>
+        <button type="button" class="opt-btn" data-key="spouse">配偶者あり</button>
+        <button type="button" class="opt-btn" data-key="child1">子1人</button>
+        <button type="button" class="opt-btn" data-key="child2">子2人以上</button>
+      </div>
+    </label>
+
+    <label class="field" style="margin-bottom: 0;">
+      <span class="lbl">🏥 健康保険の種類</span>
+      <div class="opt-grid" id="insuranceOpts">
+        <button type="button" class="opt-btn active full" data-key="kyokai">協会けんぽ（全国平均・標準）</button>
+        <button type="button" class="opt-btn" data-key="kumiai">組合健保（大企業）</button>
+        <button type="button" class="opt-btn" data-key="kokuho">国民健康保険</button>
+      </div>
+    </label>
+
+    <label class="field" style="margin-top: 14px; margin-bottom: 0;">
+      <span class="lbl">🎂 40歳以上（介護保険対象）</span>
+      <div class="opt-grid" id="ageOpts">
+        <button type="button" class="opt-btn active" data-key="under40">40歳未満</button>
+        <button type="button" class="opt-btn" data-key="over40">40歳以上</button>
+      </div>
+    </label>
+  </div>
+
+  <!-- Output -->
+  <div id="output"></div>
+
+  <!-- Sister links -->
+  <div class="sister-block">
+    <a href="../webwriter_jikyu_keisan/index.html" class="sister-link emerald">
+      🌿 姉妹ツール: Webライター 文字単価 実質時給 正直計算機 →
+    </a>
+    <a href="../yakin_keisan/index.html" class="sister-link indigo">
+      🌙 姉妹ツール: 夜勤手当 本当の手取り増加額 計算機 →
+    </a>
+  </div>
+
+  <!-- Share -->
+  <div class="share-row">
+    <button class="share-btn copy" id="copyBtn">📋 結果コピー</button>
+    <button class="share-btn x" id="xBtn">𝕏 でシェア</button>
+  </div>
+
+  <footer>
+    <div class="quote">
+      「手取り」を知ることは、<br>
+      自分の人生をデザインする第一歩。
+    </div>
+    <div class="disclaimer">
+      ※ 計算結果は概算です。実際の手取りは勤務先・地域・扶養状況・各種控除により異なります。<br>
+      ※ 2024年度の税率・保険料率（協会けんぽ全国平均）を使用しています。<br>
+      ※ 住民税は前年所得から計算されるため、社会人1年目は徴収なし。本ツールでは「2年目以降」として計算。<br>
+      ※ 正確な金額は給与明細・税務署・社会保険事務所にご確認ください。
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">コピーしました！</div>
+
+<script>
+'use strict';
+
+// ===== Constants =====
+const SOCIAL_RATES = {
+  health_kyokai: 0.0998,   // 協会けんぽ平均
+  health_kumiai: 0.0900,   // 組合健保（やや低め）
+  health_kokuho: 0.1000,   // 国保（概算）
+  longCare: 0.0091,        // 介護保険（40歳以上）
+  pension: 0.0915,         // 厚生年金
+  employment_seishain: 0.006,  // 雇用保険・正社員
+  employment_contract: 0.006,
+  employment_part: 0.006,
+};
+
+const DEDUCTIONS = {
+  basic: 480000,            // 基礎控除（所得税）
+  basic_juminzei: 430000,  // 基礎控除（住民税）
+  spouse: 380000,           // 配偶者控除
+  child_normal: 380000,    // 子供（一般扶養親族）
+};
+
+const COMPARE_YEARS = [200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000];
+
+const $ = id => document.getElementById(id);
+
+// ===== State =====
+const state = {
+  annualIncome: 4000000,
+  employment: 'seishain',
+  family: 'single',
+  insurance: 'kyokai',
+  age: 'under40',
+};
+
+// ===== Calculations =====
+
+// 給与所得控除（2024年度）
+function calcSalaryDeduction(annualIncome) {
+  if (annualIncome <= 1625000) return 550000;
+  if (annualIncome <= 1800000) return Math.max(550000, annualIncome * 0.4 - 100000);
+  if (annualIncome <= 3600000) return annualIncome * 0.3 + 80000;
+  if (annualIncome <= 6600000) return annualIncome * 0.2 + 440000;
+  if (annualIncome <= 8500000) return annualIncome * 0.1 + 1100000;
+  return 1950000;
+}
+
+// 所得税（累進）
+function calcIncomeTax(taxableIncome) {
+  if (taxableIncome <= 0) return 0;
+  if (taxableIncome <= 1950000) return taxableIncome * 0.05;
+  if (taxableIncome <= 3300000) return taxableIncome * 0.10 - 97500;
+  if (taxableIncome <= 6950000) return taxableIncome * 0.20 - 427500;
+  if (taxableIncome <= 9000000) return taxableIncome * 0.23 - 636000;
+  if (taxableIncome <= 18000000) return taxableIncome * 0.33 - 1536000;
+  if (taxableIncome <= 40000000) return taxableIncome * 0.40 - 2796000;
+  return taxableIncome * 0.45 - 4796000;
+}
+
+// 扶養控除の合計
+function calcDependentDeduction(family) {
+  if (family === 'spouse') return DEDUCTIONS.spouse;
+  if (family === 'child1') return DEDUCTIONS.spouse + DEDUCTIONS.child_normal;
+  if (family === 'child2') return DEDUCTIONS.spouse + DEDUCTIONS.child_normal * 2;
+  return 0;
+}
+
+// メイン計算
+function calc(annualIncome, opts) {
+  if (annualIncome <= 0) annualIncome = 0;
+
+  const healthRate = SOCIAL_RATES['health_' + opts.insurance];
+  const empRate = SOCIAL_RATES['employment_' + opts.employment];
+  const longCareRate = opts.age === 'over40' ? SOCIAL_RATES.longCare : 0;
+  const pensionRate = SOCIAL_RATES.pension;
+
+  // 社会保険料（年間）
+  const health = Math.round(annualIncome * healthRate);
+  const longCare = Math.round(annualIncome * longCareRate);
+  const pension = Math.round(annualIncome * pensionRate);
+  const employment = Math.round(annualIncome * empRate);
+  const socialTotal = health + longCare + pension + employment;
+
+  // 給与所得控除
+  const salaryDeduction = calcSalaryDeduction(annualIncome);
+
+  // 扶養控除
+  const dependentDeduction = calcDependentDeduction(opts.family);
+
+  // 課税所得（所得税）
+  const taxableIncome = Math.max(0,
+    annualIncome - salaryDeduction - socialTotal - DEDUCTIONS.basic - dependentDeduction
+  );
+
+  // 所得税（年間・復興特別所得税2.1%含む）
+  const incomeTaxBase = calcIncomeTax(taxableIncome);
+  const incomeTax = Math.round(incomeTaxBase * 1.021);
+
+  // 課税所得（住民税・基礎控除43万）
+  const taxableIncomeJumin = Math.max(0,
+    annualIncome - salaryDeduction - socialTotal - DEDUCTIONS.basic_juminzei
+    - (dependentDeduction > 0 ? dependentDeduction * 0.87 : 0)  // 住民税の扶養控除は所得税よりやや低い
+  );
+
+  // 住民税（10% + 均等割5,000円）
+  const residenceTax = Math.round(taxableIncomeJumin * 0.10) + 5000;
+
+  // 手取り
+  const takeHomeAnnual = annualIncome - socialTotal - incomeTax - residenceTax;
+  const takeHomeMonthly = takeHomeAnnual / 12;
+  const monthlyIncome = annualIncome / 12;
+  const takeHomeRate = annualIncome > 0 ? takeHomeAnnual / annualIncome : 0;
+
+  return {
+    annualIncome,
+    monthlyIncome,
+    health, longCare, pension, employment,
+    socialTotal,
+    incomeTax,
+    residenceTax,
+    takeHomeAnnual,
+    takeHomeMonthly,
+    takeHomeRate,
+    salaryDeduction,
+    taxableIncome,
+  };
+}
+
+// ===== Render =====
+function fmtYen(n) {
+  return '¥' + Math.round(n).toLocaleString();
+}
+
+function fmtMan(n) {
+  return (n / 10000).toFixed(1) + '万';
+}
+
+function fmtPct(n) {
+  return (n * 100).toFixed(1) + '%';
+}
+
+function update() {
+  const r = calc(state.annualIncome, state);
+  renderOutput(r);
+}
+
+function getComment(rate) {
+  if (rate >= 0.85) return { level: 'green',  text: '✅ 比較的手取りが多い年収帯です' };
+  if (rate >= 0.80) return { level: 'yellow', text: '😌 一般的な手取り率。社会人の平均的なゾーン' };
+  if (rate >= 0.75) return { level: 'orange', text: '🤔 4人に1人は税金と保険料。実感が湧いてきますね' };
+  if (rate >= 0.70) return { level: 'orange', text: '😅 稼いだお金の約3割が消える。これが日本の現実' };
+  return { level: 'red', text: '💀 稼いだお金の3割以上が消えています。高収入の代償' };
+}
+
+function renderOutput(d) {
+  const out = $('output');
+  out.innerHTML = '';
+
+  const annualMan = state.annualIncome / 10000;
+  const monthlyMan = d.monthlyIncome / 10000;
+
+  // ===== Main display =====
+  out.insertAdjacentHTML('beforeend', `
+    <div class="main-display">
+      <div class="label-top">あなたの 手取り月収 は…</div>
+      <div class="main-num" id="mainNum">¥0</div>
+      <div class="main-unit">/ 月</div>
+      <div class="sub-line">年収 ${annualMan.toLocaleString()}万円 の場合（手取り年収 ${fmtMan(d.takeHomeAnnual)}円）</div>
+    </div>
+  `);
+
+  // ===== Compare =====
+  const deltaMonthly = d.monthlyIncome - d.takeHomeMonthly;
+  out.insertAdjacentHTML('beforeend', `
+    <div class="compare-card">
+      <div class="compare-row">
+        <div class="label-block gross">
+          <div class="lbl">額面 月収</div>
+          <div class="val">${fmtYen(d.monthlyIncome)}</div>
+        </div>
+        <div class="arrow">▶</div>
+        <div class="label-block net">
+          <div class="lbl">手取り 月収</div>
+          <div class="val">${fmtYen(d.takeHomeMonthly)}</div>
+        </div>
+      </div>
+      <div class="delta">📉 毎月 <strong>${fmtYen(deltaMonthly)}</strong> が消えています</div>
+      <div class="rate-line">手取り率: <strong>${fmtPct(d.takeHomeRate)}</strong></div>
+    </div>
+  `);
+
+  // ===== Comment =====
+  const cmt = getComment(d.takeHomeRate);
+  out.insertAdjacentHTML('beforeend', `<div class="comment-banner ${cmt.level}">${cmt.text}</div>`);
+
+  // ===== Breakdown =====
+  const monthlyHealth = d.health / 12;
+  const monthlyPension = d.pension / 12;
+  const monthlyEmployment = d.employment / 12;
+  const monthlyIncomeTax = d.incomeTax / 12;
+  const monthlyResidenceTax = d.residenceTax / 12;
+  const monthlyLongCare = d.longCare / 12;
+
+  function pctOf(v) { return d.monthlyIncome > 0 ? fmtPct(v / d.monthlyIncome) : '0%'; }
+
+  let bdHTML = '<div class="section-title">📊 月の内訳（額面 ' + fmtYen(d.monthlyIncome) + '）</div><div class="breakdown-grid">';
+  bdHTML += `
+    <div class="bd-card takehome" style="animation-delay:0s;">
+      <span class="icon">💚</span>
+      <div class="name">手取り（残るお金）</div>
+      <div class="amount">${fmtYen(d.takeHomeMonthly)}</div>
+      <div class="pct">${pctOf(d.takeHomeMonthly)}</div>
+    </div>
+    <div class="bd-card health" style="animation-delay:0.05s;">
+      <span class="icon">🏥</span>
+      <div class="name">健康保険料</div>
+      <div class="amount">−${fmtYen(monthlyHealth)}</div>
+      <div class="pct">${pctOf(monthlyHealth)}</div>
+    </div>
+    <div class="bd-card pension" style="animation-delay:0.1s;">
+      <span class="icon">🏛️</span>
+      <div class="name">厚生年金</div>
+      <div class="amount">−${fmtYen(monthlyPension)}</div>
+      <div class="pct">${pctOf(monthlyPension)}</div>
+    </div>
+    <div class="bd-card employment" style="animation-delay:0.15s;">
+      <span class="icon">📋</span>
+      <div class="name">雇用保険</div>
+      <div class="amount">−${fmtYen(monthlyEmployment)}</div>
+      <div class="pct">${pctOf(monthlyEmployment)}</div>
+    </div>`;
+  if (state.age === 'over40' && d.longCare > 0) {
+    bdHTML += `
+    <div class="bd-card pension" style="animation-delay:0.18s;">
+      <span class="icon">🦽</span>
+      <div class="name">介護保険</div>
+      <div class="amount">−${fmtYen(monthlyLongCare)}</div>
+      <div class="pct">${pctOf(monthlyLongCare)}</div>
+    </div>`;
+  }
+  bdHTML += `
+    <div class="bd-card income-tax" style="animation-delay:0.2s;">
+      <span class="icon">💴</span>
+      <div class="name">所得税</div>
+      <div class="amount">−${fmtYen(monthlyIncomeTax)}</div>
+      <div class="pct">${pctOf(monthlyIncomeTax)}</div>
+    </div>
+    <div class="bd-card residence-tax" style="animation-delay:0.25s;">
+      <span class="icon">🏙️</span>
+      <div class="name">住民税（概算）</div>
+      <div class="amount">−${fmtYen(monthlyResidenceTax)}</div>
+      <div class="pct">${pctOf(monthlyResidenceTax)}</div>
+    </div>
+  </div>`;
+  out.insertAdjacentHTML('beforeend', bdHTML);
+
+  // ===== Annual =====
+  out.insertAdjacentHTML('beforeend', `
+    <div class="annual-card">
+      <h3>📅 年間でこれだけ消える</h3>
+      <div class="annual-row">
+        <span class="label">社会保険料（健保+年金+雇保${state.age==='over40'?'+介護':''}）</span>
+        <span class="value">−${fmtYen(d.socialTotal)}</span>
+      </div>
+      <div class="annual-row">
+        <span class="label">所得税</span>
+        <span class="value">−${fmtYen(d.incomeTax)}</span>
+      </div>
+      <div class="annual-row">
+        <span class="label">住民税（概算）</span>
+        <span class="value">−${fmtYen(d.residenceTax)}</span>
+      </div>
+      <div class="annual-row total">
+        <span class="label">年間控除合計</span>
+        <span class="value">−${fmtYen(d.socialTotal + d.incomeTax + d.residenceTax)}</span>
+      </div>
+    </div>
+  `);
+
+  // ===== Comparison table =====
+  let tableHTML = `
+    <div class="section-title">📈 年収別 手取り早見表</div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>額面年収</th>
+          <th>手取り月</th>
+          <th>手取り年</th>
+          <th>手取り率</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  COMPARE_YEARS.forEach(y => {
+    const yenAnnual = y * 10000;
+    const sub = calc(yenAnnual, state);
+    const highlight = Math.abs(yenAnnual - state.annualIncome) < 1;
+    tableHTML += `
+      <tr class="${highlight ? 'highlight' : ''}">
+        <td>${y.toLocaleString()}万</td>
+        <td>${fmtMan(sub.takeHomeMonthly)}</td>
+        <td>${fmtMan(sub.takeHomeAnnual)}</td>
+        <td>${fmtPct(sub.takeHomeRate)}</td>
+      </tr>
+    `;
+  });
+  tableHTML += '</tbody></table>';
+  out.insertAdjacentHTML('beforeend', tableHTML);
+
+  // ===== Action list =====
+  // iDeCo simple estimate
+  const idecoMonthly = 23000;
+  const idecoAnnual = idecoMonthly * 12;
+  const taxRate = d.taxableIncome > 6950000 ? 0.23 :
+                  d.taxableIncome > 3300000 ? 0.20 :
+                  d.taxableIncome > 1950000 ? 0.10 : 0.05;
+  const idecoSave = Math.round(idecoAnnual * (taxRate + 0.10)); // 所得税+住民税
+
+  // Furusato simple estimate: 課税所得 × 2% 目安
+  const furusatoUpper = Math.round(d.taxableIncome * 0.02);
+
+  const actions = [
+    { num: 1, title: 'iDeCo で節税（掛金が全額所得控除）',
+      detail: `月2.3万円積み立てると、あなたの場合 <strong>年間約 ${fmtYen(idecoSave)}</strong> の節税効果` },
+    { num: 2, title: 'ふるさと納税で住民税を実質削減',
+      detail: `年収 ${annualMan.toLocaleString()}万円なら、上限約 <strong>${fmtYen(furusatoUpper)}</strong> まで寄付できる（実質負担2,000円）` },
+    { num: 3, title: '医療費控除（年10万円超で確定申告）',
+      detail: '家族分も合算可能。歯科治療・通院費も対象' },
+    { num: 4, title: '生命保険料控除・地震保険料控除',
+      detail: '加入していれば <strong>最大12万円</strong> の所得控除' },
+    { num: 5, title: '副業を事業所得として申告（経費計上可能）',
+      detail: '在宅ワーク用品・通信費・書籍代を経費に。<strong>青色申告で最大65万円控除</strong>' },
+  ];
+
+  let actHTML = '<div class="section-title">💡 手取りを増やす5つの方法</div><div class="action-list">';
+  actions.forEach((a, i) => {
+    actHTML += `
+      <div class="action-item" style="animation-delay:${i*0.08}s;">
+        <div class="action-num">${a.num}</div>
+        <div class="action-content">
+          <div class="title">${a.title}</div>
+          <div class="detail">${a.detail}</div>
+        </div>
+      </div>
+    `;
+  });
+  actHTML += '</div>';
+  out.insertAdjacentHTML('beforeend', actHTML);
+
+  // Animate main
+  animateNumber($('mainNum'), d.takeHomeMonthly, v => '¥' + Math.round(v).toLocaleString());
+
+  // Save for share
+  out.dataset.annual = state.annualIncome;
+  out.dataset.takeHomeMonthly = Math.round(d.takeHomeMonthly);
+  out.dataset.takeHomeAnnual = Math.round(d.takeHomeAnnual);
+  out.dataset.socialMonth = Math.round((d.socialTotal) / 12);
+  out.dataset.taxMonth = Math.round((d.incomeTax + d.residenceTax) / 12);
+  out.dataset.takeHomeRate = (d.takeHomeRate * 100).toFixed(1);
+}
+
+function animateNumber(el, target, format) {
+  if (!el) return;
+  const duration = 1200;
+  const startTime = performance.now();
+  function tick(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = format(target * eased);
+    if (progress < 1) requestAnimationFrame(tick);
+    else el.textContent = format(target);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ===== Input handlers =====
+$('annualIncome').addEventListener('input', e => {
+  const v = parseFloat(e.target.value) || 0;
+  state.annualIncome = v * 10000;
+  $('monthlyIncome').value = (v / 12).toFixed(1);
+  document.querySelectorAll('#quickIncome .quick-btn').forEach(b => b.classList.remove('active'));
+  const matchBtn = document.querySelector(`#quickIncome .quick-btn[data-y="${v}"]`);
+  if (matchBtn) matchBtn.classList.add('active');
+  update();
+});
+
+$('monthlyIncome').addEventListener('input', e => {
+  const v = parseFloat(e.target.value) || 0;
+  state.annualIncome = v * 12 * 10000;
+  $('annualIncome').value = (v * 12).toFixed(0);
+  document.querySelectorAll('#quickIncome .quick-btn').forEach(b => b.classList.remove('active'));
+  update();
+});
+
+document.querySelectorAll('#quickIncome .quick-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#quickIncome .quick-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const y = parseInt(btn.dataset.y, 10);
+    state.annualIncome = y * 10000;
+    $('annualIncome').value = y;
+    $('monthlyIncome').value = (y / 12).toFixed(1);
+    update();
+  });
+});
+
+function setupOpts(containerId, stateKey) {
+  document.querySelectorAll(`#${containerId} .opt-btn`).forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll(`#${containerId} .opt-btn`).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state[stateKey] = btn.dataset.key;
+      update();
+    });
+  });
+}
+
+setupOpts('employmentOpts', 'employment');
+setupOpts('familyOpts', 'family');
+setupOpts('insuranceOpts', 'insurance');
+setupOpts('ageOpts', 'age');
+
+// ===== Share =====
+function buildShareText() {
+  const out = $('output');
+  const annual = parseInt(out.dataset.annual, 10) / 10000;
+  const takeHomeMonthly = parseInt(out.dataset.takeHomeMonthly, 10);
+  const socialMonth = parseInt(out.dataset.socialMonth, 10);
+  const taxMonth = parseInt(out.dataset.taxMonth, 10);
+  const rate = parseFloat(out.dataset.takeHomeRate);
+
+  return `年収${annual}万円 の手取りを計算したら
+月 ¥${takeHomeMonthly.toLocaleString()} だった😇
+
+内訳（毎月）：
+🏥 健保+年金+雇保 → -¥${socialMonth.toLocaleString()}
+💴 所得税+住民税 → -¥${taxMonth.toLocaleString()}
+
+額面から約${(100 - rate).toFixed(1)}%が消える現実
+
+知らなかった人は計算してみて👇
+https://example.com/
+
+#手取り計算 #年収 #社会人1年目 #就活`;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('📋 コピーしました！');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('📋 コピーしました！'); }
+    catch (err) { showToast('コピーに失敗しました'); }
+    document.body.removeChild(ta);
+  }
+}
+
+$('copyBtn').addEventListener('click', () => copyText(buildShareText()));
+$('xBtn').addEventListener('click', () => {
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(buildShareText()), '_blank', 'noopener');
+});
+
+// Toast
+let toastTimer;
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Initial render
+update();
+</script>
+
+</body>
+</html>
